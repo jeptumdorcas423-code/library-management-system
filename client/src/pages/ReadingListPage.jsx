@@ -1,9 +1,57 @@
-import { useContext } from "react";
+import { useContext, useState } from "react";
 import { Link } from "react-router-dom";
 import { ReadingListContext } from "../context/ReadingListContext";
 
 function ReadingListPage() {
     const { readingList, dispatch } = useContext(ReadingListContext);
+    const [messages, setMessages] = useState({});
+    const [loading, setLoading] = useState({});
+
+    const requestBorrow = async (bookId) => {
+        const token = localStorage.getItem("token");
+
+        if (!token) {
+            setMessages(prev => ({
+                ...prev,
+                [bookId]: "Please log in first."
+            }));
+            return;
+        }
+
+        setLoading(prev => ({ ...prev, [bookId]: true }));
+
+        try {
+            const response = await fetch(
+                `${import.meta.env.VITE_API_URL}/borrow-requests`,
+                {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                        Authorization: `Bearer ${token}`
+                    },
+                    body: JSON.stringify({ bookId })
+                }
+            );
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(data.message || "Request failed");
+            }
+
+            setMessages(prev => ({
+                ...prev,
+                [bookId]: "Borrow request submitted successfully!"
+            }));
+        } catch (error) {
+            setMessages(prev => ({
+                ...prev,
+                [bookId]: error.message
+            }));
+        } finally {
+            setLoading(prev => ({ ...prev, [bookId]: false }));
+        }
+    };
 
     return (
         <div>
@@ -21,6 +69,21 @@ function ReadingListPage() {
                             <Link to={`/books/${book.id}`}>
                                 View Details
                             </Link>
+
+                            <br />
+
+                            <button
+                                onClick={() => requestBorrow(book.id)}
+                                disabled={loading[book.id]}
+                            >
+                                {loading[book.id]
+                                    ? "Submitting..."
+                                    : "Request to Borrow"}
+                            </button>
+
+                            {messages[book.id] && (
+                                <p>{messages[book.id]}</p>
+                            )}
 
                             <button
                                 onClick={() =>

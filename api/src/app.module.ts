@@ -8,6 +8,8 @@ import { GenresModule } from './genres/genres.module';
 import { PrismaModule } from './prisma/prisma.module';
 import { BooksModule } from './books/books.module';
 import { AuthModule } from './auth/auth.module';
+import { BorrowRequestsModule } from './borrow-requests/borrow-requests.module';
+import { BookingsModule } from './bookings/bookings.module';
 
 export const { ObserveModule, ObserveInstrument } = createObserveModule();
 
@@ -27,6 +29,8 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
     PrismaModule,
     BooksModule,
     AuthModule,
+    BorrowRequestsModule,
+    BookingsModule,
   ],
 
   controllers: [AppController],
