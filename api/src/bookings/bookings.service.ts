@@ -129,4 +129,41 @@ export class BookingsService {
       },
     });
   }
+  findSpaces() {
+    return this.prisma.space.findMany({
+      orderBy: {
+        name: 'asc',
+      },
+    });
+  }
+
+  async getCalendar(startDate: string, endDate: string) {
+    const start = new Date(startDate);
+    const end = new Date(endDate);
+
+    if (
+      isNaN(start.getTime()) ||
+      isNaN(end.getTime()) ||
+      start > end
+    ) {
+      throw new BadRequestException('Invalid calendar date range');
+    }
+
+    return this.prisma.booking.findMany({
+      where: {
+        date: {
+          gte: start,
+          lte: end,
+        },
+        status: 'CONFIRMED',
+      },
+      include: {
+        space: true,
+      },
+      orderBy: [
+        { date: 'asc' },
+        { startTime: 'asc' },
+      ],
+    });
+  }
 }

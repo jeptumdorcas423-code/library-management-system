@@ -8,6 +8,8 @@ import {
   UseGuards,
   Param,
   ParseIntPipe,
+  Query,
+  BadRequestException,
 } from '@nestjs/common';
 
 import { Request } from 'express';
@@ -43,6 +45,30 @@ export class BookingsController {
     return this.bookingsService.create(
       req.user.userId,
       dto,
+    );
+  }
+
+  @Get('spaces')
+  @Roles(Role.PATRON)
+  findSpaces() {
+    return this.bookingsService.findSpaces();
+  }
+
+  @Get('bookings/calendar')
+  @Roles(Role.PATRON)
+  getCalendar(
+    @Query('startDate') startDate: string,
+    @Query('endDate') endDate: string,
+  ) {
+    if (!startDate || !endDate) {
+      throw new BadRequestException(
+        'Start date and end date are required',
+      );
+    }
+
+    return this.bookingsService.getCalendar(
+      startDate,
+      endDate,
     );
   }
 

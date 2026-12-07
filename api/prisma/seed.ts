@@ -121,7 +121,36 @@ async function main() {
     data: books,
     skipDuplicates: true,
   });
+  const spaces = [
+    {
+      name: 'Study Room 1',
+      description: 'Quiet study room for individual and group learning.',
+      capacity: 4,
+    },
+    {
+      name: 'Study Room 2',
+      description: 'Spacious study room for group discussions.',
+      capacity: 6,
+    },
+    {
+      name: 'Study Room 3',
+      description: 'Large study room for collaborative learning.',
+      capacity: 10,
+    },
+  ];
 
+  for (const space of spaces) {
+    await prisma.space.upsert({
+      where: { name: space.name },
+      update: {
+        description: space.description,
+        capacity: space.capacity,
+      },
+      create: space,
+    });
+  }
+
+  console.log(`Study spaces added: ${spaces.length}`);
   console.log('Database seeded successfully!');
   console.log(`Genres: ${genres.length}`);
   console.log(`Books added: ${books.length}`);
