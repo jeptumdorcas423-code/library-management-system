@@ -254,3 +254,25 @@ The project supports **Sustainable Development Goal 4: Quality Education** by im
 ## 12. Author
 
 Developed as an individual university software engineering project.
+## Application Screenshots
+
+### Homepage and Book Catalog
+![Homepage](docs/screenshots/Homepage.png)
+
+### User Login
+![Login](docs/screenshots/Login.png)
+
+### User Registration
+![Registration](docs/screenshots/Registration.png)
+
+### Reading List
+![Reading List](docs/screenshots/Reading%20list.png)
+
+### Borrowing History
+![Borrowing History](docs/screenshots/Borrowing%20history.png)
+
+### Space Booking Calendar
+![Space Booking Calendar](docs/screenshots/Space-booking%20calendar.png)
+
+### Librarian Dashboard
+![Librarian Dashboard](docs/screenshots/Librarian%20dashboard.png)
