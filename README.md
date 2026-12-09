@@ -1,50 +1,256 @@
 # Library Management System
 
-## Project Description
+## 1. Project Overview
 
-The Library Management System is a backend application developed using NestJS, PostgreSQL and Prisma ORM. It manages library users, books and book genres.
+The Library Management System is a full-stack web application designed to simplify library operations. It allows users to browse books, manage reading lists, request books, track borrowing history, and reserve study spaces.
 
-## Technologies Used
+Librarians can manage borrowing requests, issue books, process returns, and monitor study-space bookings.
 
-- NestJS – Backend framework.
-- PostgreSQL – Relational database.
-- Prisma ORM – Database management and queries.
-- TypeScript – Programming language.
+The application was developed using React, NestJS, PostgreSQL, and Prisma ORM.
 
-## Database Models
+## 2. Live Application
 
-The system contains three main models:
+- **Frontend:** https://library-management-client-drab-ten.vercel.app
+- **Backend API:** https://library-management-system1-jjzq.onrender.com
+- **GitHub Repository:** https://github.com/jeptumdorcas423-code/library-management-system
 
-1. **User:** Stores user details, including name, email, password and role.
-2. **Genre:** Stores book categories.
-3. **Book:** Stores book details, including title, author, ISBN and available copies.
+## 3. Technologies Used
 
-## Schema Decisions
+### Frontend
+- React
+- Vite
+- JavaScript
+- Axios
+- React Router
+- CSS
 
-The Book model references the Genre model using a foreign key called `genreId` rather than embedding genre information directly inside each book.
+### Backend
+- NestJS
+- TypeScript
+- Node.js
+- Prisma ORM
+- PostgreSQL
+- JWT Authentication
+- bcrypt
 
-This relational design avoids data duplication, maintains data consistency and makes it easier to organize and retrieve books by genre.
+### Deployment
+- Vercel – Frontend hosting
+- Render – Backend hosting and PostgreSQL database
 
-The Role enum defines two user roles: PATRON and LIBRARIAN.
+## 4. Main Features
 
-## Database Seeding
+### User Authentication
+- User registration and login.
+- JWT-based authentication.
+- Role-based access control.
+- Patron and Librarian roles.
 
-The database is seeded with:
+### Book Catalogue
+- Browse available books.
+- Search and filter books.
+- View book information and genres.
 
-- 4 genres: Fiction, Technology, Science and History.
-- 15 sample books distributed across the four genres.
+### Reading List
+- Add books to a personal reading list.
+- Remove books from the reading list.
+- Save reading-list data using browser local storage.
 
-## Running the Project
+### Borrowing Management
+- Submit book borrowing requests.
+- View borrowing history.
+- Track borrowing request status.
+- Librarians can approve or reject requests.
+- Librarians can issue books and process returns.
 
-1. Navigate to the api directory.
-2. Install dependencies using `npm install`.
-3. Configure the DATABASE_URL in the `.env` file.
-4. Run database migrations using `npx prisma migrate dev`.
-5. Seed the database using `npx prisma db seed`.
-6. Start the application using `npm run start:dev`.
+### Fine Calculation
+- Automatically calculate overdue fines based on the number of days a book is late.
 
-## Environment Variables
+### Study-Space Booking
+- View available study spaces.
+- Reserve study spaces.
+- Prevent overlapping bookings for the same space.
+- View and manage bookings.
 
-The project includes an `.env.example` file showing the required database connection variable.
+## 5. Advanced Feature: Weekly Booking Calendar
 
-A real `.env` file containing database credentials should remain private and must not be committed to GitHub.
+The application includes a visual weekly calendar for study-space bookings.
+
+The calendar displays bookings from Monday to Sunday, making it easier for users to understand availability and plan their study sessions.
+
+This feature improves the usability of the study-space reservation system.
+
+## 6. Database Design
+
+The application uses PostgreSQL with Prisma ORM.
+
+The database includes models for:
+
+- User
+- Genre
+- Book
+- BorrowRequest
+- Space
+- Booking
+
+The application also uses enums to manage user roles, borrowing statuses, and booking statuses.
+
+### Database Seeding
+
+The database includes:
+- 4 book genres.
+- 15 sample books.
+- 3 study spaces.
+
+## 7. Installation and Setup
+
+### Prerequisites
+
+Install:
+- Node.js
+- npm
+- PostgreSQL
+
+### Backend Setup
+
+1. Clone the repository:
+
+   ```bash
+   git clone https://github.com/jeptumdorcas423-code/library-management-system.git
+   ```
+
+2. Navigate to the backend:
+
+   ```bash
+   cd library-management-system/api
+   ```
+
+3. Install dependencies:
+
+   ```bash
+   npm install
+   ```
+
+4. Create a `.env` file and configure the database connection:
+
+   ```env
+   DATABASE_URL="postgresql://USER:PASSWORD@localhost:5432/library_db"
+   JWT_SECRET="your_jwt_secret"
+   ```
+
+5. Run database migrations:
+
+   ```bash
+   npx prisma migrate dev
+   ```
+
+6. Seed the database:
+
+   ```bash
+   npx prisma db seed
+   ```
+
+7. Start the backend:
+
+   ```bash
+   npm run start:dev
+   ```
+
+The backend runs at:
+
+`http://localhost:3000`
+
+### Frontend Setup
+
+Open another terminal and navigate to the frontend:
+
+```bash
+cd library-management-system/client
+```
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+Create a `.env` file:
+
+```env
+VITE_API_URL=http://localhost:3000
+```
+
+Start the frontend:
+
+```bash
+npm run dev
+```
+
+The frontend runs at:
+
+`http://localhost:5173`
+
+## 8. Testing
+
+The backend includes unit tests and end-to-end (e2e) tests to verify the application's functionality, security, and reliability.
+
+### Unit Testing
+
+Unit tests cover:
+- Authentication
+- Books
+- Genres
+- Borrowing requests
+- Study-space bookings
+- Fine calculation
+- Authentication and authorization guards
+
+**Unit test results:**
+- Test suites passed: 13
+- Tests passed: 14
+
+### End-to-End Testing
+
+End-to-end tests verify how different parts of the application work together.
+
+The tests cover:
+- Application availability.
+- Successful patron login.
+- Rejection of incorrect passwords.
+- Authentication requirements.
+- Role-based access control.
+- Successful study-space booking.
+- Prevention of overlapping bookings.
+- Validation of booking times.
+
+**E2E test results:**
+- Test suites passed: 1
+- Tests passed: 9
+- Failed tests: 0
+
+### Build Verification
+
+- Backend build: Passed
+- Frontend build: Passed
+## 9. API Documentation
+
+A Postman collection is available in:
+
+`docs/postman_collection.json`
+
+Import this collection into Postman to explore and test the API endpoints.
+
+## 10. Project Objectives and SDG Alignment
+
+The project supports **Sustainable Development Goal 4: Quality Education** by improving access to educational resources and providing tools for organizing study activities.
+
+## 11. Security
+
+- Passwords are hashed using bcrypt.
+- JWT authentication protects restricted routes.
+- Role-based authorization controls librarian operations.
+- Environment variables are used to protect sensitive configuration.
+- The `.env` file should never be committed to GitHub.
+
+## 12. Author
+
+Developed as an individual university software engineering project.
