@@ -21,6 +21,8 @@ function BookGrid({ genreId, search, sortBy }) {
           params: {
             genreId: genreId || undefined,
             search: search || undefined,
+            page: 1,
+            limit: 100,
           },
         });
 
